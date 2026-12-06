@@ -77,3 +77,67 @@ video {
         scroll-behavior: auto !important;
     }
 }
+
+/* Site-wide "updating soon" banner (injected by js/site-accessibility.js) */
+.site-update-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 19999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem 4rem 1.25rem 1.5rem;
+    background: #145B4F;
+    color: #f9f5f2;
+    border-top: 4px solid #db9cd7;
+    font: 400 1.05rem/1.5 'Roboto Mono', monospace;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.site-update-banner p {
+    margin: 0;
+}
+
+.site-update-banner a {
+    color: #f9f5f2;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #db9cd7;
+    text-underline-offset: 3px;
+}
+
+.site-update-banner a:hover {
+    color: #db9cd7;
+}
+
+@media (max-width: 600px) {
+    .site-update-banner {
+        font-size: 0.9rem;
+        padding: 1rem 3.5rem 1rem 1rem;
+    }
+}
+
+.site-update-banner button {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(249, 245, 242, 0.5);
+    border-radius: 4px;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.site-update-banner button:hover {
+    background: rgba(249, 245, 242, 0.12);
+}

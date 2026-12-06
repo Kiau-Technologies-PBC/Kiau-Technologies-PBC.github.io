@@ -76,7 +76,47 @@
         });
     }
 
+    var BANNER_KEY = 'kiauUpdateBannerDismissed';
+
+    function showUpdateBanner() {
+        if (!document.body || document.querySelector('.site-update-banner')) {
+            return;
+        }
+        try {
+            if (localStorage.getItem(BANNER_KEY) === '1') {
+                return;
+            }
+        } catch (e) { /* storage blocked: show the banner anyway */ }
+
+        var banner = document.createElement('div');
+        banner.className = 'site-update-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Site announcement');
+
+        var text = document.createElement('p');
+        text.appendChild(document.createTextNode('Our website will be updated soon. Thanks for your patience while we work on it. Questions? Reach us at '));
+        var email = document.createElement('a');
+        email.href = 'mailto:hello@kiau.tech';
+        email.textContent = 'hello@kiau.tech';
+        text.appendChild(email);
+        text.appendChild(document.createTextNode('.'));
+
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.setAttribute('aria-label', 'Dismiss announcement');
+        close.textContent = '\u00d7';
+        close.addEventListener('click', function () {
+            banner.remove();
+            try { localStorage.setItem(BANNER_KEY, '1'); } catch (e) { /* ignore */ }
+        });
+
+        banner.appendChild(text);
+        banner.appendChild(close);
+        document.body.appendChild(banner);
+    }
+
     function init() {
+        showUpdateBanner();
         ensureSkipLink();
         normalizeHomeLinks();
         improveActionLinks();
